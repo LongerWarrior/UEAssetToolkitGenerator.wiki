@@ -31,20 +31,20 @@ At the time of writing, it can serialize all of the cooked data for the followin
 
 "Simple Assets" are either:
 1. An asset with only properties and values/references, for example, data asset or sound class.
-2. A game's custom asset that the tool will serialize any available data by "guessing" its format. These assets can be specified in the simple assets entry box - more on this in the [asset settings]() section.
+2. A game's custom asset that the tool will serialize any available data by "guessing" its format. These assets can be specified in the simple assets entry box - more on this in the [asset settings](https://github.com/LongerWarrior/UEAssetToolkitGenerator/wiki/Understanding-the-GUI#serialization-settings) section.
 
-It also has the ability to dummy any Blueprints/UserDefinedEnums (NOT UserDefinedStructs) based on the games' nativized asset config settings. This is vital, because otherwise you will encounter many editor crashes when generating references for assets that don't exist. For the UserDefinedStructs, you will have to either manually dummy these, or use another tool to get their data. [UE4SS 2.0]() may have this feature soon.
+It also has the ability to dummy any Blueprints/UserDefinedEnums (NOT UserDefinedStructs) based on the games' nativized asset config settings. This is vital, because otherwise you will encounter many editor crashes when generating references for assets that don't exist. For the UserDefinedStructs, you will have to either manually dummy these, or use another tool to get their data. [UE4SS 2.0](https://github.com/UE4SS-RE/RE-UE4SS) may have this feature soon.
 
-For most other asset types, that currently cannot be serialized (or don't need to be, e.g. sound wave), you will need to use the "Asset Utilities" tab to copy their cooked files into the UE project. More on this in the [asset utilities settings]() section.
+For most other asset types, that currently cannot be serialized (or don't need to be, e.g. sound wave), you will need to use the "Asset Utilities" tab to copy their cooked files into the UE project. More on this in the [asset utilities settings](https://github.com/LongerWarrior/UEAssetToolkitGenerator/wiki/Understanding-the-GUI#asset-utilities) section.
 
 ## Using this tool
 
-link to GUI.md
+[Understanding the GUI](https://github.com/LongerWarrior/UEAssetToolkitGenerator/wiki/Understanding-the-GUI)
 
-link to GeneratingFBX.md
+[Generating FBX](https://github.com/LongerWarrior/UEAssetToolkitGenerator/wiki/Generating-FBX)
 
 ## Using the Asset Generator tool
 
 [Asset Generator REAME](https://github.com/Buckminsterfullerene02/UEAssetToolkit-Fixes)
 
-link to GameNotes.md
+[Asset Generator Game Notes](https://github.com/LongerWarrior/UEAssetToolkitGenerator/wiki/Asset-Generator-Game-Notes)
