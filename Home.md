@@ -47,9 +47,7 @@ For most other asset types, that currently cannot be serialized (or don't need t
 
 [Asset Generator Code Tips](https://github.com/Buckminsterfullerene02/UEAssetToolkit-Fixes#tips)
 
-[Common Issues With Generated Assets]()
-
-[Asset Generator Game Notes](https://github.com/LongerWarrior/UEAssetToolkitGenerator/wiki/Asset-Generator-Game-Notes)
+[Common Issues With Generated Assets](https://github.com/LongerWarrior/UEAssetToolkitGenerator/wiki/Common-Issues-with-Generated-Assets)
 
 # Distributing to your Community
 
