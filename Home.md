@@ -1,6 +1,4 @@
-# Introduction
-
-## What is this?
+# What is this?
 This is a work-in-progress .NET API/GUI to generate [UEAssetToolkit](https://github.com/Buckminsterfullerene02/UEAssetToolkit-Fixes) compatible JSON files. 
 
 **WARNING:** This tool is *NOT* easy to use! Same goes for UEAssetToolkit. Don't expect anything to work first try, and expect plenty of editor crashes. You *must* know what you are doing before you attempt to use this tool! It usually takes ~5-10 hours to generate content for a small game with ~2-5k assets. 
@@ -13,7 +11,7 @@ At the time of writing, it can serialize all of the cooked data for the followin
 - String Table
 - User Defined Struct
 - User Defined Enum
-- Texture2D
+- Texture2D (including all variants, in many supported formats)
 - Material (excluding the data in the shadercache files)
 - Font
 - FontFace
@@ -37,13 +35,13 @@ It also has the ability to dummy any Blueprints/UserDefinedEnums (NOT UserDefine
 
 For most other asset types, that currently cannot be serialized (or don't need to be, e.g. sound wave), you will need to use the "Asset Utilities" tab to copy their cooked files into the UE project. More on this in the [asset utilities settings](https://github.com/LongerWarrior/UEAssetToolkitGenerator/wiki/Understanding-the-GUI#asset-utilities) section.
 
-## Using this tool
+# Using this tool
 
 [Understanding the GUI](https://github.com/LongerWarrior/UEAssetToolkitGenerator/wiki/Understanding-the-GUI)
 
 [Generating FBX](https://github.com/LongerWarrior/UEAssetToolkitGenerator/wiki/Generating-FBX)
 
-## Using the Asset Generator tool
+# Using the Asset Generator tool
 
 [Generating Assets Tips]()
 
@@ -51,7 +49,7 @@ For most other asset types, that currently cannot be serialized (or don't need t
 
 [Asset Generator Game Notes](https://github.com/LongerWarrior/UEAssetToolkitGenerator/wiki/Asset-Generator-Game-Notes)
 
-## Distributing to your Community
+# Distributing to your Community
 
 [Distributing the Assets]()
 
