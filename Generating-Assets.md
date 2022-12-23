@@ -14,18 +14,20 @@ Therefore, you can see that there is an ideal "order" in which you should genera
 3. Material
 4. Material function/instance/parameter collection
 5. Fonts
-6. UserDefinedStruct/Enum
-7. Data Table/String Table
-8. Static mesh
-9. Skeleton
-10. Skeletal mesh
-11. Animation sequence
-12. Animation montage
-13. Animation Blueprint
-14. Sound cues (must be in-editor)
-15. WidgetBlueprint
-16. Blueprint
-17. Simple Asset
+6. CurveBase
+7. UserDefinedStruct/Enum
+8. Data Table/String Table
+9. Static mesh
+10. Skeleton
+11. Skeletal mesh
+12. Animation sequence
+13. Animation montage
+14. Blendspace Base
+15. Animation Blueprint
+16. Sound cues (must be in-editor)
+17. WidgetBlueprint
+18. Blueprint
+19. Simple Asset
 
 The reason I (personally) put simple asset last, is that data assets (that are simple assets) are very common in projects and their whole purpose is to provide references to hundreds or thousands of other assets, which makes tracing a crash hard. And the rest of simple asset types don't tend to ever cause any crashes since they are in their own "areas" e.g. sound mix/sound class that don't reference more complex asset types. So by the time you generate simple assets most of these will have been generated from being referenced from something else anyway.
 
