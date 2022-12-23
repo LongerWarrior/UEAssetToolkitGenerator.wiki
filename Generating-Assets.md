@@ -8,7 +8,7 @@ It is tempting to just go in and try doing every asset type all at once. But sin
 
 The way that the generator works, is that when it parses through an asset and finds a reference to another asset, in order to populate that reference, it must generate that asset too. If that second asset has its own references, it needs to generate those, etc, down the tree. For example, a blueprint may reference a material, which references 3 textures. So for that one blueprint, the generator needs to generate 3 more assets first. If the referenced asset already exists, it can immediately assign the reference and move on. This means that if you are generating blueprints first and it crashes, it is much harder to find out the exact asset that caused the crash, as it may very well be an asset it is referencing.
 
-Therefore, you can see that there is an ideal "order" in which you should generate assets in:
+Therefore, you can see that there is an ideal "order" in which you should generate assets in (this list is not absolute and it is very likely that it will be different for every game):
 1. Cooked assets (all the types you don't intend on generating, but need to be referenced in other assets e.g. sound wave and particle)
 2. Texture (of any type)
 3. Material
