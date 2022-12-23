@@ -1,7 +1,7 @@
 # What is this?
 This is a work-in-progress .NET API/GUI to generate [UEAssetToolkit](https://github.com/Buckminsterfullerene02/UEAssetToolkit-Fixes) compatible JSON files. 
 
-**WARNING:** This tool is *NOT* easy to use! Same goes for UEAssetToolkit. Don't expect anything to work first try, and expect plenty of editor crashes. You *must* know what you are doing before you attempt to use this tool! It usually takes ~5-10 hours to generate content for a small game with ~2-5k assets. 
+**WARNING:** This tool is *NOT* easy to use! Same goes for UEAssetToolkit. Don't expect anything to work first try, and expect plenty of editor crashes. You *must* know what you are doing before you attempt to use this tool! It usually takes ~5-10 hours to generate content for a small game with ~2-5k assets. This is why I highly suggest that only one member of each community generates their asset template and distributes to everyone else.
 
 At the time of writing, it can serialize all of the cooked data for the following asset types:
 - Blueprint
