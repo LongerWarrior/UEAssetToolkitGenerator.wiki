@@ -51,6 +51,6 @@ For most other asset types, that currently cannot be serialized (or don't need t
 
 # Distributing to your Community
 
-[Distributing the Assets]()
+[Distributing the Assets](https://github.com/LongerWarrior/UEAssetToolkitGenerator/wiki/Distributing-to-your-Community)
 
-[Problems with Distributed Assets]()
+[Problems with Distributed Assets](https://github.com/LongerWarrior/UEAssetToolkitGenerator/wiki/Distributing-to-your-Community#known-problems)
