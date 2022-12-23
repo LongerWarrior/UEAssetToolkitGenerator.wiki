@@ -1,7 +1,6 @@
-# Using the GUI
-You should understand exactly how the GUI works before you attempt to use this tool. The following sections should be loosely followed in order.
+**You should understand exactly how the GUI works before you attempt to use this tool.** The following sections should be loosely followed in order.
 
-## Setting up the main paths and configs
+# Setting up the main paths and configs
 The first thing you need to do, is setup your main settings to tell the tool where to look for files and the engine version.
 
 ![MainSettingsNumbered](https://github.com/LongerWarrior/UEAssetToolkitGenerator/blob/7a23d1f84e2d4fba373795099133256ab51ade7f/Wiki/Images/MainSettingsNumbered.png)
@@ -17,7 +16,7 @@ The labels to the right of the text boxes are actually buttons, so if you click 
 7. The UE version that your game uses.
 8. Whether or not you want to overwrite your existing JSON files with new ones.
 
-## General settings/operations
+# General settings/operations
 These widgets are to do with loading/saving your configs, and other quality of life things.
 
 ![GeneralSettingsNumbered](https://github.com/LongerWarrior/UEAssetToolkitGenerator/blob/7a23d1f84e2d4fba373795099133256ab51ade7f/Wiki/Images/GeneralSettingsNumbered.png)
@@ -31,7 +30,7 @@ These widgets are to do with loading/saving your configs, and other quality of l
 7. Open the output_logs.txt file, if it exists. It is stored within your Info Dir.
 8. Clear the output_logs.txt file, if it exists. It is stored within your Info Dir.
 
-## Serialization settings
+# Serialization settings
 These widgets control which asset types you would like to serialize, which ones you want to skip, simple assets, etc.
 
 ![SerializationSettingsNumbered](https://github.com/LongerWarrior/UEAssetToolkitGenerator/blob/7a23d1f84e2d4fba373795099133256ab51ade7f/Wiki/Images/AssetSettingsNumbered.png)
@@ -42,7 +41,7 @@ These widgets control which asset types you would like to serialize, which ones 
 4. This box allows you to select any asset types that you wish to "dummy" - i.e. generate JSON with just the basic header info, that will make the asset generator generate as empty assets. The default is none.
 5. Check this if you want the selected asset types to dummy with properties, which is basically where the tool "guesses" what should be in it, as if the asset type is being generated as a "simple" asset.
 
-## Running the program
+# Running the program
 These widgets are to do with actually running the program.
 
 ![RunSettingsNumbered](https://github.com/LongerWarrior/UEAssetToolkitGenerator/blob/7a23d1f84e2d4fba373795099133256ab51ade7f/Wiki/Images/RunSettingsNumbered.png)
@@ -53,7 +52,7 @@ These widgets are to do with actually running the program.
 4. A live counter for any of these 3 operations. The first number is the number of assets it has scanned/serialized, and the second is the total number of assets that will be scanned/serialized.
 5. The program's runtime output box. It will print info about what you've done, and also any stack traces if an error occurs. **If any error occurs, and you don't know how to fix it, please submit it as part of an issue using the bug report template**.
 
-## Asset utilities
+# Asset utilities
 Here you can move/copy around assets of specified types, especially cooked assets. This ignores the tree view.
 
 ![AssetUtilitySettingsNumbered](https://github.com/LongerWarrior/UEAssetToolkitGenerator/blob/7a23d1f84e2d4fba373795099133256ab51ade7f/Wiki/Images/AssetUtilitySettingsNumbered.png)
