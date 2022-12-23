@@ -45,6 +45,14 @@ For most other asset types, that currently cannot be serialized (or don't need t
 
 ## Using the Asset Generator tool
 
-[Asset Generator REAME](https://github.com/Buckminsterfullerene02/UEAssetToolkit-Fixes)
+[Generating Assets Tips]()
+
+[Asset Generator Code Tips](https://github.com/Buckminsterfullerene02/UEAssetToolkit-Fixes#tips)
 
 [Asset Generator Game Notes](https://github.com/LongerWarrior/UEAssetToolkitGenerator/wiki/Asset-Generator-Game-Notes)
+
+## Distributing to your Community
+
+[Distributing the Assets]()
+
+[Problems with Distributed Assets]()
