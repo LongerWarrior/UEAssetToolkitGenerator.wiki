@@ -39,3 +39,11 @@ Since there is a commandlet you can generate some asset types much faster than i
 1. Texture (any type)
 2. Material (NOT material instance/function/parameter collection)
 3. Simple Asset (ONLY if it is when everything else has been generated and I'm running through anything else that might have been missed)
+
+# Things to do Last
+Once you have finished generating everything, there are 2 asset types that will still technically be "wrong":
+- Sound class
+- Submix
+This is because, if you open one up, the graph will not show the full hierarchy, but instead only each node on its own. For this to be a full reconstruction, we need these graphs to be correct.
+
+So, simply regenerate those two asset types in-editor (refresh must be on) and, without closing UE, select them all -> right click -> Save. Then when you close and reopen UE their hierarchies should be retained.
