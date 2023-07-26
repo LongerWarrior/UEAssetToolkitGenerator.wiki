@@ -1,28 +1,47 @@
 For asset types requiring `.fbx` files, CAS has two parts:
-1. Reads the cooked asset and converts it into a `.fbx` file
+1. Reads the cooked asset and converts it into a `.fbx` file [DEPRECIATED]
 2. Reads the cooked asset and the generated `.fbx` file to create the serialized JSON
+
 The asset generator will then use the model hash from the JSON to import the FBX file.
 
-The following asset types need `.fbx` files to be generated to work:
+The following asset types need `.fbx` files to be generated first to work:
 - Static Mesh
 - Skeletal Mesh
 - Animation Sequence
 
-Currently, only the static meshes are converted directly from `.uasset` -> `.fbx` by my [FBX-Wrapper](https://github.com/Buckminsterfullerene02/FBX-Wrapper) tool. Although code for skeletons and skeletal meshes is there, the skeletons are messed up, at the time of writing. Hopefully at some point they can be fixed so that skeletal meshes can be generated directly like this too.
+> Note: Currently, no assets are converted directly from `.uasset` -> `.fbx` by my [FBX-Wrapper](https://github.com/Buckminsterfullerene02/FBX-Wrapper) tool. Although code for skeletons and skeletal meshes is there, the skeletons are messed up, at the time of writing. There is also a nicer pipeline to obtain static meshes, so I have disabled direct conversion of those too. If you wish to re-enable it, you can do so by [uncommenting this line](https://github.com/LongerWarrior/UEAssetToolkitGenerator/blob/2e836efeddbc16a11bec58282f0f0df7eff6edac/CookedAssetSerializer/AssetTypes/StaticMeshSerializer.cs#L70).
 
-# Generating SKM/AnimSeq FBX
-To obtain skeletal meshes and animation sequences, you will need to follow a more complex process.
 
-1. Use the animation part from [this](https://gist.github.com/Buckminsterfullerene02/789fb38a2f1ccd2ef55262a90be578d9) UModel command to extract all `.psk`/`.psa` (skeletal mesh/animation sequence) files
-2. Use 3DS Max (*cough* probably has to be obtained in a *cough* non-official way *cough*) to convert `.psk`/`.psa` to `.fbx` - can semi-automate using [this](https://gist.github.com/Buckminsterfullerene02/12947999641c6a290f2cbbaf4e0ee313) batch export script
-3. Copy `.fbx` files into JSON output and serialize skeletal meshes & animation sequences so that they get model hash 
+***
 
-**Warning:** At the time of writing, the animation sequence import into the asset generator is busted (there is an issue about it on the repo), so I have purposefully disabled the model hash include in the JSON, so, you will need to manually import the animation sequence FBX and then fill them with their notifies/track data using the JSON afterwards.
 
-# Backup method for generating SM FBX
-Sometimes, some static meshes are generated improperly by my FBX Wrapper tool (for varying reasons), so there is a backup method for bulk exporting SMs too.
+# Generating FBX files
+To obtain static meshes, skeletal meshes and animation sequences, you will need to follow through a couple of steps:
 
-1. Use the static mesh part from [this](https://gist.github.com/Buckminsterfullerene02/789fb38a2f1ccd2ef55262a90be578d9) UModel command to extract all `.glTF` files
-2. Run [this](https://gist.github.com/Buckminsterfullerene02/6b49374b8a8da0d992e73a22c9e0d7dc) C# program (can easily be converted into Python or similar if you want) to generate Blender script for each of the extracted `.glTF` files
-3. Open the Blender script in Blender and run it (Blender will freeze for a bit)
+### Run the CUE4Parse mass ActorX exporter
 
+1. Clone [this](https://github.com/Buckminsterfullerene02/CUE4Parse/tree/mass-export) CUE4Parse fork with `git clone https://github.com/Buckminsterfullerene02/CUE4Parse.git --recursive`
+2. Then switch to the mass-export branch with `git checkout mass-export`
+3. Go into `AnimExport/Program.cs` and change the settings constants at the top of the program above the `Main` function
+4. Run the exporter. As it may fail on a small number of files (such as additives with missing ref pose), so my recommendation is to rerun the program a second time with `_printSuccess = false` and `_replaceFiles = false` so that your console only has the errors of the missing files in it
+
+### Run the mass Blender ActorX -> FBX exporter
+
+In Blender (I use 3.2 but 3.4 works fine too), put the following two scripts into `%AppData%\Roaming\Blender Foundation\Blender\3.2\scripts\addons`:
+1. [ActorX -> FBX Blender Addon](https://github.com/matyalatte/blender3d_import_psk_psa)
+2. [Mass export ActorX -> FBX](https://gist.github.com/Buckminsterfullerene02/e3e02abbab58dc12bc2afde69b03f59f) that uses the script above
+
+Now open Blender, go to `edit -> preferences -> addons`, and enable the `Import: ActorX to FBX for Unreal` and `Import-Export: Import Unreal Skeleton Mesh (.psk)/Animation Set (.psa) (280)` addons. 
+
+Before you do the next steps, navigate to `Window -> Toggle system console`. This will help give you an indicator of what it's currently doing, as the main blender window will completely freeze when running the mass export.
+
+Then in the tool shelf, you should see PSK2FBX tab, and do the following:
+1. select file type "PSK" in the first section and the folder "SKMs" in the C# script's output dir. Run that
+2. select file type "PSKX" in the first section and the folder "SMs" and run that
+3. select file type "USE FOLDER" in the second section, the Sekeleton folder "SKs/Blender" and the PSA folder "AnimMonts" and run that. Then "AnimComps", then "AnimSeqs", and this final one will take longest to run
+
+So overall, you should need to click the export buttons once for each asset type, with some waiting in-between!
+
+### Run CAS to generate JSON
+
+Now you can copy all of your FBX files to the CAS `Result Dir` location so that when you run it, it will detect the presence of the FBX file and generate a model hash for that FBX file for your import.
