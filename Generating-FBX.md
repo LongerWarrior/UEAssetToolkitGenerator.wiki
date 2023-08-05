@@ -23,7 +23,9 @@ To obtain static meshes, skeletal meshes and animation sequences, you will need 
 1. Clone [this](https://github.com/Buckminsterfullerene02/CUE4Parse/tree/mass-export) CUE4Parse fork with `git clone https://github.com/Buckminsterfullerene02/CUE4Parse.git --recursive`
 2. Then switch to the mass-export branch with `git checkout mass-export`
 3. Go into `AnimExport/Program.cs` and change the settings constants at the top of the program above the `Main` function
-4. Run the exporter. As it may fail on a small number of files (such as additives with missing ref pose), my recommendation is to rerun the program a second time with `_printSuccess = false` and `_replaceFiles = false` so that your console only has the errors of the missing files in it. You can then decide what to do with those error messages, such as making an issue in the fork, or generating those missing assets using UModel (assuming they are not animation additives). The exporter will output a text file with a list of all the animation additives as there is no other easy way to tell.
+4. Run the exporter. As it may fail on a small number of files (such as additives with missing ref pose), my recommendation is to rerun the program a second time with `_printSuccess = false` and `_replaceFiles = false` so that your console only has the errors of the missing files in it. You can then decide what to do with those error messages, such as making an issue in the fork, or generating those missing assets using UModel (assuming they are not animation additives). 
+
+The exporter will output the text file `additives.txt` to the specified output directory with a list of all the animation additives as there is no other easy way to tell.
 
 ### Run the mass Blender ActorX -> FBX exporter
 
