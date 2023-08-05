@@ -29,7 +29,7 @@ To obtain static meshes, skeletal meshes and animation sequences, you will need 
 
 In Blender (I use 3.2 but 3.4 works fine too), put the following two scripts into `%AppData%\Roaming\Blender Foundation\Blender\3.2\scripts\addons`:
 1. [ActorX -> FBX Blender Addon](https://github.com/matyalatte/blender3d_import_psk_psa)
-2. [Mass export ActorX -> FBX](https://gist.github.com/Buckminsterfullerene02/e3e02abbab58dc12bc2afde69b03f59f) that uses the script above
+2. [Mass export ActorX -> FBX](https://github.com/KaiserM21/HelperScripts/blob/main/psk_psa_batch_export.py) that uses the script above
 
 Now open Blender, go to `edit -> preferences -> addons`, and enable the `Import: ActorX to FBX for Unreal` and `Import-Export: Import Unreal Skeleton Mesh (.psk)/Animation Set (.psa) (280)` addons. 
 
