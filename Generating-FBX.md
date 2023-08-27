@@ -1,5 +1,5 @@
 For asset types requiring `.fbx` files, CAS has two parts:
-1. Reads the cooked asset and converts it into a `.fbx` file [DEPRECIATED]
+1. Reads the cooked asset and converts it into a `.fbx` file `[DEPRECIATED]`
 2. Reads the cooked asset and the generated `.fbx` file to create the serialized JSON
 
 The asset generator will then use the model hash from the JSON to import the FBX file.
@@ -8,6 +8,8 @@ The following asset types need `.fbx` files to be generated first to work:
 - Static Mesh
 - Skeletal Mesh
 - Animation Sequence
+- Animation Composite
+- Animation Montage
 
 > Note: Currently, no assets are converted directly from `.uasset` -> `.fbx` by my [FBX-Wrapper](https://github.com/Buckminsterfullerene02/FBX-Wrapper) tool. Although code for skeletons and skeletal meshes is there, the skeletons are messed up, at the time of writing. There is also a nicer pipeline to obtain static meshes, so I have disabled direct conversion of those too. If you wish to re-enable it, you can do so by [uncommenting this line](https://github.com/LongerWarrior/UEAssetToolkitGenerator/blob/2e836efeddbc16a11bec58282f0f0df7eff6edac/CookedAssetSerializer/AssetTypes/StaticMeshSerializer.cs#L70).
 
@@ -16,16 +18,16 @@ The following asset types need `.fbx` files to be generated first to work:
 
 
 # Generating FBX files
-To obtain static meshes, skeletal meshes and animation sequences, you will need to follow through a couple of steps:
+To obtain static meshes, skeletal meshes and animations, you will need to follow through a couple of steps:
 
 ### Run the CUE4Parse mass ActorX exporter
 
 1. Clone [this](https://github.com/Buckminsterfullerene02/CUE4Parse/tree/mass-export) CUE4Parse fork with `git clone https://github.com/Buckminsterfullerene02/CUE4Parse.git --recursive`
 2. Then switch to the mass-export branch with `git checkout mass-export`
-3. Go into `AnimExport/Program.cs` and change the settings constants at the top of the program above the `Main` function
+3. Go into `AnimExport/Program.cs` and change the settings constants at the top of the program above the `Main` function. For CAS, you need to set `_exportMaterials = false`.
 4. Run the exporter. As it may fail on a small number of files (such as additives with missing ref pose), my recommendation is to rerun the program a second time with `_printSuccess = false` and `_replaceFiles = false` so that your console only has the errors of the missing files in it. You can then decide what to do with those error messages, such as making an issue in the fork, or generating those missing assets using UModel (assuming they are not animation additives). 
 
-The exporter will output the text file `additives.txt` to the specified output directory with a list of all the animation additives as there is no other easy way to tell.
+The exporter will also output the text file `additives.txt` to the specified output directory with a list of all the animation additives as there is no other easy way to tell.
 
 ### Run the mass Blender ActorX -> FBX exporter
 
@@ -46,4 +48,6 @@ So overall, you should need to click the export buttons once for each asset type
 
 ### Run CAS to generate JSON
 
-Now you can copy all of your FBX files to the CAS `Result Dir` location so that when you run it, it will detect the presence of the FBX file and generate a model hash for that FBX file for your import.
+Now you can copy all of your FBX files to the CAS `Result Dir` location so that when you run it, it will detect the presence of the FBX file and generate a model hash for that FBX file for your import. You can copy just these FBX files to the right output path using [this python script](https://gist.github.com/florensie/eff2c6e5e3ae7b238832343bf8a2a091).
+
+**Important note:** The JSON files that are output from the `AnimExport` program are ONLY for skeleton reference for the Blender conversion process. They are NOT to be used for the asset generator!
