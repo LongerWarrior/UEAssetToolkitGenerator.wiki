@@ -50,4 +50,4 @@ So overall, you should need to click the export buttons once for each asset type
 
 Now you can copy all of your FBX files to the CAS `Result Dir` location so that when you run it, it will detect the presence of the FBX file and generate a model hash for that FBX file for your import. You can copy just these FBX files to the right output path using [this python script](https://gist.github.com/florensie/eff2c6e5e3ae7b238832343bf8a2a091).
 
-**Important note:** The JSON files that are output from the `AnimExport` program are ONLY for skeleton reference for the Blender conversion process. They are NOT to be used for the asset generator!
+**Important note:** The JSON files that are output from the `AnimExport` program are ONLY for skeleton reference for the Blender conversion process. They are NOT to be used for the asset generator! Likewise, the whole SKs folder is only for the Blender conversion process!
