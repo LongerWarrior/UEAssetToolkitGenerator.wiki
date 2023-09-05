@@ -15,6 +15,7 @@ The labels to the right of the text boxes are actually buttons, so if you click 
 6. A collapsable tree to select the exact assets/directories within path 1 that you would like to parse. If you want to ignore this, you can simply tick all of the top level directory.
 7. The UE version that your game uses.
 8. Whether or not you want to overwrite your existing JSON files with new ones.
+9 (Added later). Whether or not you want to use multithreading. I recommend that you do as it makes it run roughly 10x faster!
 
 # General settings/operations
 These widgets are to do with loading/saving your configs, and other quality of life things.
