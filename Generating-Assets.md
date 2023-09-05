@@ -20,11 +20,10 @@ Therefore, you can see that there is an ideal "order" in which you should genera
 9. Static mesh
 10. Skeleton
 11. Skeletal mesh
-12. Animation sequence
-13. Animation montage
-14. Blendspace Base
-15. Animation Blueprint
-16. Sound cues (must be in-editor)
+12. Sound cues (must be in-editor)
+13. Animation sequence
+14. Animation montage
+15. Blendspace Base
 17. WidgetBlueprint
 18. Blueprint
 19. Simple Asset
