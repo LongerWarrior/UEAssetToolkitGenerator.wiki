@@ -44,12 +44,14 @@ Currently, there is no fully automated way of generating animation sequences, si
 - Copy them in all as cooked assets, do generations and hope to dear god that they dont crash your editor (but they probably will when you try to generate/open something that references them)
 - Make dummy without properties and generate them, then everything should generate but when you generate/open something that references them, your entire screen will be flooded with a bunch of warnings/errors saying no animation data and will only close themselves after about a minute
 - Make dummy without properties and generate everything, then at the end replace the empty ones with the cooked ones and hope that things referencing them don't crash the editor
+
 So good luck with them if your project has a lot!
 
 # Things to do Last
 Once you have finished generating everything, there are 2 asset types that will still technically be "wrong":
 - Sound class
 - Submix
+
 This is because, if you open one up, the graph will not show the full hierarchy, but instead only each node on its own. For this to be a full reconstruction, we need these graphs to be correct.
 
 So, simply regenerate those two asset types in-editor (refresh must be on) and, without closing UE, select them all -> right click -> Save. Then when you close and reopen UE their hierarchies should be retained.
