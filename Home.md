@@ -12,15 +12,17 @@ At the time of writing, it can serialize all of the cooked data for the followin
 - User Defined Struct
 - User Defined Enum
 - Texture2D (including all variants, in many supported formats)
-- Material (excluding the data in the shadercache files)
 - Font
 - FontFace
 - Blendspace Base
 - Curve Base
 - Skeleton
-- Static Mesh (including .FBX file)
-- Skeletal Mesh (excluding .FBX file, due to skeletons being buggered in the FBX tool)
-- Anim Montage
+- Static Mesh
+- Skeletal Mesh
+- Animation sequence
+- Animation composite
+- Animation Montage
+- Material (excluding the data in the shadercache files)
 - Material Instance Constant
 - Material Parameter Collection
 - Physical Material
