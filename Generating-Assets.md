@@ -17,13 +17,14 @@ Therefore, you can see that there is an ideal "order" in which you should genera
 6. CurveBase
 7. UserDefinedStruct/Enum
 8. Data Table/String Table
-9. Static mesh
-10. Skeleton
-11. Skeletal mesh
-12. Sound cues (must be in-editor)
-13. Animation sequence
-14. Animation montage
-15. Blendspace Base
+9. Sound cues
+10. Static mesh
+11. Skeleton
+12. Skeletal mesh
+13. Sound cues
+14. Animation sequence
+15. Animation montage
+16. Blendspace Base
 17. WidgetBlueprint
 18. Blueprint
 19. Simple Asset
@@ -38,14 +39,6 @@ Since there is a commandlet you can generate some asset types much faster than i
 1. Texture (any type)
 2. Material (NOT material instance/function/parameter collection)
 3. Simple Asset (ONLY if it is when everything else has been generated and I'm running through anything else that might have been missed)
-
-# Generating Animation Sequences
-Currently, there is no fully automated way of generating animation sequences, since there is still a constistant crashing bug with the asset generator for these. So if you have like, over 1k animation sequences, you can't really import all of them properly without dying inside (as much). So there are 3 options you can do to "skirt" around it, each with their own issues:
-- Copy them in all as cooked assets, do generations and hope to dear god that they dont crash your editor (but they probably will when you try to generate/open something that references them)
-- Make dummy without properties and generate them, then everything should generate but when you generate/open something that references them, your entire screen will be flooded with a bunch of warnings/errors saying no animation data and will only close themselves after about a minute
-- Make dummy without properties and generate everything, then at the end replace the empty ones with the cooked ones and hope that things referencing them don't crash the editor
-
-So good luck with them if your project has a lot!
 
 # Things to do Last
 Once you have finished generating everything, there are 2 asset types that will still technically be "wrong":
