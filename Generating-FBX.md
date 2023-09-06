@@ -1,6 +1,6 @@
 For asset types requiring `.fbx` files, CAS reads the cooked asset and the generated `.fbx` file to create the serialized JSON
 
-The asset generator will then use the model hash from the JSON to import the FBX file. This model hash is used when reimporting a changed animation, without having to delete it and import again.
+The asset generator will then use the model hash from the JSON to import the FBX file. This model hash is used when reimporting a changed FBX asset, without having to delete it and import again. If the hash changes, then it will regenerate the FBX file.
 
 The following asset types need `.fbx` files to be generated first to work:
 - Static Mesh
