@@ -14,6 +14,14 @@ If you have imported the code for any free/paid marketplace plugins instead of s
 
 The simplest way to distribute the assets is to zip up your content/configs folders, distribute via some cloud service, and explain to people that they need to unzip onto the template project. They should then be able to take any existing mods and drop them into the new project... BUT, it is almost certain that they will need references fixed/refreshing! It is not a trivial task to move assets from one project to another. Modders MUST know this!
 
+## Distributing DDC files
+When a user firsts open your modkit project, they may find they will have tens of thousands of shaders to compile which can take hours for big projects/slow computers. In order to improve user experience, you can generate your own compressed DDC file just before you distribute the assets:
+- That will give you a compressed `Compressed.ddp` file containing the Derived Data Cache for all of the data used in the project
+- That makes editor startup instant and cooking really fast and makes it so the end users do not have to compile any shaders locally by themselves
+- That the engine can pickup automatically if it is in the directory `ProjectName/DerivedDataCache/Compressed.ddp`
+
+The command to create it is `UE4Editor.exe ProjectName -run=DerivedDataCache -fill -DDC=CreatePak`
+
 # Known Problems
 - Animation sequences have their track properties generation disabled: this is intentional, as the track data read from the cooked files is slightly funky, enough to cause many issues within the editor
 - BehaviourTrees sometimes generate fine, but in some other cases crash the editor when you try to open them
