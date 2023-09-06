@@ -1,6 +1,4 @@
-For asset types requiring `.fbx` files, CAS has two parts:
-1. Reads the cooked asset and converts it into a `.fbx` file `[DEPRECIATED]`
-2. Reads the cooked asset and the generated `.fbx` file to create the serialized JSON
+For asset types requiring `.fbx` files, CAS reads the cooked asset and the generated `.fbx` file to create the serialized JSON
 
 The asset generator will then use the model hash from the JSON to import the FBX file.
 
@@ -10,8 +8,6 @@ The following asset types need `.fbx` files to be generated first to work:
 - Animation Sequence
 - Animation Composite
 - Animation Montage
-
-> Note: Currently, no assets are converted directly from `.uasset` -> `.fbx` by my [FBX-Wrapper](https://github.com/Buckminsterfullerene02/FBX-Wrapper) tool. Although code for skeletons and skeletal meshes is there, the skeletons are messed up, at the time of writing. There is also a nicer pipeline to obtain static meshes, so I have disabled direct conversion of those too. If you wish to re-enable it, you can do so by [uncommenting this line](https://github.com/LongerWarrior/UEAssetToolkitGenerator/blob/2e836efeddbc16a11bec58282f0f0df7eff6edac/CookedAssetSerializer/AssetTypes/StaticMeshSerializer.cs#L70).
 
 
 ***
