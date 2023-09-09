@@ -9,25 +9,22 @@ It is tempting to just go in and try doing every asset type all at once. But sin
 The way that the generator works, is that when it parses through an asset and finds a reference to another asset, in order to populate that reference, it must generate that asset too. If that second asset has its own references, it needs to generate those, etc, down the tree. For example, a blueprint may reference a material, which references 3 textures. So for that one blueprint, the generator needs to generate 3 more assets first. If the referenced asset already exists, it can immediately assign the reference and move on. This means that if you are generating blueprints first and it crashes, it is much harder to find out the exact asset that caused the crash, as it may very well be an asset it is referencing.
 
 Therefore, you can see that there is an ideal "order" in which you should generate assets in (this list is not absolute and it is very likely that it will be different for every game):
-1. Cooked assets (all the types you don't intend on generating, but need to be referenced in other assets e.g. sound wave and particle)
-2. Texture (of any type)
-3. Material
-4. Material function/instance/parameter collection
-5. Fonts
-6. CurveBase
-7. UserDefinedStruct/Enum
-8. Data Table/String Table
-9. Sound cues
-10. Static mesh
-11. Skeleton
-12. Skeletal mesh
-13. Sound cues
-14. Animation sequence
-15. Animation montage
-16. Blendspace Base
-17. WidgetBlueprint
-18. Blueprint
-19. Simple Asset
+
+1. Cooked assets
+2. Textures/Texture2D/TextureCube (can be done in CLI)
+3. Materials (can be done in CLI)
+4. Sound Cues
+5. Everything else not in the rest of this list
+6. Static Meshes
+7. Skeletons
+8. Physics Assets (MUST BE GENERATED BEFORE SKELETAL MESHES OR THEY WON'T WORK)
+9. Skeletal Meshes 
+10. Animation Sequences
+11. Animation Montages
+12. Animation Blueprints?
+13. Blueprints
+14. Simple Assets
+15. Any duplicate uncook assets (Blendspace/AimOffset)
 
 The reason I (personally) put simple asset last, is that data assets (that are simple assets) are very common in projects and their whole purpose is to provide references to hundreds or thousands of other assets, which makes tracing a crash hard. And the rest of simple asset types don't tend to ever cause any crashes since they are in their own "areas" e.g. sound mix/sound class that don't reference more complex asset types. So by the time you generate simple assets most of these will have been generated from being referenced from something else anyway.
 
