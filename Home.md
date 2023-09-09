@@ -6,7 +6,6 @@ This is a work-in-progress .NET API/GUI to generate [UEAssetToolkit](https://git
 At the time of writing, it can serialize all of the cooked data for the following asset types:
 - Blueprint
 - Widget Blueprint
-- Animation Blueprint
 - Data Table
 - String Table
 - User Defined Struct
@@ -19,6 +18,7 @@ At the time of writing, it can serialize all of the cooked data for the followin
 - Skeleton
 - Static Mesh
 - Skeletal Mesh
+- Physics Asset
 - Animation sequence
 - Animation composite
 - Animation Montage
