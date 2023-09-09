@@ -13,6 +13,8 @@ At the time of writing, it can serialize all of the cooked data for the followin
 - Texture2D (including all variants, in many supported formats)
 - Font
 - FontFace
+- Behaviour Tree
+- Blackboard Data
 - Blendspace Base
 - Curve Base
 - Skeleton
