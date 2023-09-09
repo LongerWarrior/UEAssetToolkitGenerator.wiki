@@ -21,11 +21,13 @@ Therefore, you can see that there is an ideal "order" in which you should genera
 9. Skeletal Meshes 
 10. Animation Sequences
 11. Animation Montages
-12. Animation Blueprints (depending on how you feel, these guys are annoying)
-13. Blueprints
-14. Widget Blueprints
-15. Simple Assets
-16. Any duplicate uncook assets (e.g. maybe particle system if you are feeling lucky)
+12. Animation Blueprints
+13. BlendSpaceBases
+14. Blueprints
+15. Widget Blueprints
+16. Simple Assets
+17. Make sure sound classes + sub mixes are connected
+17. Any duplicate uncook assets (e.g. maybe particle system if you are feeling lucky)
 
 The reason I (personally) put simple asset last, is that data assets (that are simple assets) are very common in projects and their whole purpose is to provide references to hundreds or thousands of other assets, which makes tracing a crash hard. And the rest of simple asset types don't tend to ever cause any crashes since they are in their own "areas" e.g. sound mix/sound class that don't reference more complex asset types. So by the time you generate simple assets most of these will have been generated from being referenced from something else anyway.
 
