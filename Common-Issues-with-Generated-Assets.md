@@ -1,8 +1,5 @@
 Once you have generated your assets, you or another user of your template will likely encounter a few issues. While hopefully many of these will be fixed at some point, it's worth to document them now.
 
-# General Issues
-
-
 # Game-specific Issues
 Here's a collection of notes that have been written for various games that might help to provide some insight into the generation process & any problems you almost certainly will be having. **I really hope that when you make your generations that you write down notes of problems you encounter/the pipeline that works for your game as there are always more issues to be found.**
 
