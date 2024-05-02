@@ -51,7 +51,7 @@ With Blender installed, you will need to add two plugins from GitHub:
 Place these under `%AppData%\Roaming\Blender Foundation\Blender\3.6\scripts\addons`.
 You might need to open Blender first for it to create this path. You can add any missing directories yourself.
 
-You may need to fix these two imports in `psk_psa_batch_export.py` manually:
+You _may_ need to fix these two imports in `psk_psa_batch_export.py` manually:
 ```python
 # ...
 
@@ -59,6 +59,11 @@ from io_import_scene_unreal_psa_psk_280.io_import_scene_unreal_psa_psk_280 impor
 from io_import_scene_unreal_psa_psk_280.io_import_scene_unreal_psa_psk_280 import psaimport
 
 # ...
+```
+
+You _may_ also need to delete this line (119) in `psk_psa_batch_export.py`:
+```python
+bBoneNameCaseSensitiveCmp = True,
 ```
 
 With the addons in place, you will need to enable them from the Blender interface.
